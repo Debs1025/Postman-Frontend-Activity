@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fetch User</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Fetch User</h1>
+        <div id="output"></div>
+        <input type="text" id="codeInput" placeholder="Enter your code here">
+        <button id="fetchBtn">Fetch User</button>
+    </div>
+    <script src="config.js"></script>
+    <script src="main.js"></script>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
+      if (code) {
+          fetchUser(code);
+      }
+
+      document.getElementById('fetchBtn').onclick = async function() {
+          const inputCode = document.getElementById('codeInput').value.trim();
+          if (inputCode) {
+              const res = await fetch(`${window.APP_CONFIG.BACKEND_URL}/users/${inputCode}`);
+              const data = await res.json();
+              document.getElementById('output').innerHTML =
+                  `<p><strong>Code:</strong> ${inputCode}</p>
+                   <p><strong>ID:</strong> ${data.id}</p>`;
+              window.location.href = `step3.html?code=${inputCode}&id=${data.id}`;
+          }
+      };
+    </script>

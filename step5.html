@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete User</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Delete User</h1>
+        <div id="output"></div>
+
+        <div class="users-container" id="usersList"></div>
+        <div id="ownerCode" class="instructions"></div>
+        <input type="text" id="deleteId" placeholder="Enter ID to delete">
+        <button id="deleteBtn">Delete User</button>
+    </div>
+
+   <script src="config.js"></script>
+   <script src="main.js"></script>
+   <script>
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
+      const id = params.get('id');
+
+      document.getElementById('output').innerHTML = 
+         `<p class="instructions"><strong>Message:</strong> ITMC{Well done! 🙄}. 
+         Now delete your user with the endpoint ended with your id.</p>`;
+
+      if (code && id) {
+         document.getElementById('ownerCode').innerHTML = 
+         `<p><strong>Your Code:</strong> ${code}</p>
+         <p><strong>Your ID:</strong> ${id}</p>`;
+      }
+
+      document.getElementById('deleteBtn').onclick = async function() {
+      const id = document.getElementById('deleteId').value.trim();
+         if (id) {
+            await deleteUser(id);
+            window.location.href = `step6.html?id=${id}`;
+         }
+      };
+      </script>
+
+</body>
+</html>

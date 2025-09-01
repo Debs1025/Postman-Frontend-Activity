@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>API Permission</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">API Permission</h1>
+        <div id="output"></div>
+    </div>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      document.getElementById('output').innerHTML = 
+      `<p><strong>Message:</strong> Cannot delete due to API permission. ITMC{${id}}</p>`;
+    </script>
+</body>
+</html>

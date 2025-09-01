@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fetch All Users</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Fetch All Users</h1>
+        <div id="output"></div>
+        <button id="fetchAllBtn">Fetch All Users</button>
+    </div>
+
+        <script src="config.js"></script>
+    <script src="main.js"></script>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const code = params.get('code');
+
+      if (code) {
+          document.getElementById('output').innerHTML = 
+            `<p class="instructions"><strong>Message:</strong> ITMC{${code}}. 
+            Then fetch all users data.</p>`;
+      }
+
+      document.getElementById('fetchAllBtn').onclick = async function() {
+        await fetchAllUser(code);
+        window.location.href = `step5.html?code=${code}&id=${id}`;
+        };
+    </script>
+</body>
+</html>

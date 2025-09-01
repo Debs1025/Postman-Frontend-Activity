@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patch User</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Patch User</h1>
+        <div id="output"></div>
+
+        <form id="patchForm">
+            <label for="username">New Username</label>
+            <input type="text" id="username" placeholder="Enter new username" required>
+
+            <label for="endpoint">Endpoint</label>
+            <input type="text" id="endpoint" placeholder="Enter endpoint (use ID)" required>
+
+            <button type="submit" id="patchBtn">PATCH</button>
+        </form>
+    </div>
+    
+    <script src="config.js"></script>
+    <script src="main.js"></script>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
+      const id = params.get('id');
+
+      if (code && id) {
+          document.getElementById('output').innerHTML =
+            `<p class="instructions"><strong>Message:</strong> ITMC{${code}}. 
+            Now update your username using the PATCH method to get the answer to number 3. 
+            Replace the 6 random characters in the endpoint with the id.</p>
+            <p class="instructions"><strong>ID:</strong> ${id}</p>`;
+      }
+
+      document.getElementById('patchForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const username = document.getElementById('username').value;
+          const endpoint = document.getElementById('endpoint').value;
+          await patchUser(id, username, endpoint);
+          window.location.href = `step4.html?code=${code}&id=${id}`;
+      });
+    </script>
+</body>
+</html>

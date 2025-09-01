@@ -1,0 +1,149 @@
+body {
+    background: url('apex.avif');
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    background: rgba(25, 29, 39, 0.96);
+    max-width: 420px;
+    margin: 80px auto;
+    padding: 36px 28px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    border: 2px solid #ff4655;
+}
+
+.title {
+    color: #ff4655;
+    text-align: center;
+    margin-bottom: 28px;
+    letter-spacing: 2px;
+    font-size: 2em;
+}
+
+.instructions {
+    color: #ff4655;
+    margin-bottom: 18px;
+}
+
+form label {
+    color: #f9fafc;
+    font-weight: bold;
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 7px;
+    letter-spacing: 1px;
+}
+
+form input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1.5px solid #ff4655;
+    background: #23272f;
+    color: #f9fafc;
+    font-size: 1.1em;
+    margin-bottom: 14px;
+    box-sizing: border-box;
+}
+
+form button {
+    width: 100%;
+    padding: 14px;
+    background: #ff4655;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.15em;
+    cursor: pointer;
+    letter-spacing: 2px;
+}
+
+#message {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 1.15em;
+    color: #fff;
+}
+
+.success {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.error {
+    color: #ff4655;
+    font-weight: bold;
+}
+
+button#fetchBtn {
+    width: 100%;
+    margin-top: 24px;
+    padding: 14px;
+    background: #ff4655;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.15em;
+    cursor: pointer;
+    letter-spacing: 2px;
+}
+
+#output p {
+    color: #ff4655;
+    font-weight: bold;
+    margin: 6px 0;
+    margin-bottom: 20px;
+    font-size: 1.1em;
+}
+
+#codeInput::placeholder {
+    color: #ff4655;
+    opacity: 0.7;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+button#fetchAllBtn {
+    width: 100%;
+    margin-top: 24px;
+    padding: 14px;
+    background: #ff4655;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.15em;
+    cursor: pointer;
+    letter-spacing: 2px;
+}
+
+.users-container {
+    max-height: 200px;
+    overflow-y: auto;
+    background: #23272f;
+    border: 1.5px solid #ff4655;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 20px;
+    color: #fff;
+    font-size: 0.95em;
+}
+
+button#deleteBtn {
+    width: 100%;
+    margin-top: 24px;
+    padding: 14px;
+    background: #ff4655;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.15em;
+    cursor: pointer;
+    letter-spacing: 2px;
+}
